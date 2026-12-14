@@ -22,14 +22,14 @@ It answers questions like:
 
 ## Screenshots
 
-| | Light | Dark |
-|---|---|---|
-| Overview | ![](docs/screenshots/overview-light.png) | ![](docs/screenshots/overview-dark.png) |
-| Process drill-down | ![](docs/screenshots/process-light.png) | ![](docs/screenshots/process-dark.png) |
-| Instance history | ![](docs/screenshots/instance-light.png) | ![](docs/screenshots/instance-dark.png) |
+|                    | Light                                    | Dark                                    |
+| ------------------ | ---------------------------------------- | --------------------------------------- |
+| Overview           | ![](docs/screenshots/overview-light.png) | ![](docs/screenshots/overview-dark.png) |
+| Process drill-down | ![](docs/screenshots/process-light.png)  | ![](docs/screenshots/process-dark.png)  |
+| Instance history   | ![](docs/screenshots/instance-light.png) | ![](docs/screenshots/instance-dark.png) |
 
-| Technical failures list | Mobile | Engine down | Wrong credentials |
-|---|---|---|---|
+| Technical failures list                | Mobile                                   | Engine down                        | Wrong credentials                 |
+| -------------------------------------- | ---------------------------------------- | ---------------------------------- | --------------------------------- |
 | ![](docs/screenshots/instances-tf.png) | ![](docs/screenshots/process-mobile.png) | ![](docs/screenshots/err-down.png) | ![](docs/screenshots/err-401.png) |
 
 ## Requirements
@@ -50,11 +50,11 @@ npm run dev                  # http://localhost:5173
 
 The Vite dev server proxies `/engine-rest` to `ENGINE_URL` and adds the Basic auth header itself. Credentials stay on the server side and never reach the browser bundle, and no CORS setup is needed.
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `ENGINE_URL` | `http://localhost:8080` | Engine base URL (the proxy target) |
-| `ENGINE_USER` / `ENGINE_PASSWORD` | `demo` / `demo` | REST Basic auth |
-| `VITE_COCKPIT_URL` | `http://localhost:8080/operaton/app/cockpit/default` | Target of the "Open in Cockpit" link |
+| Variable                          | Default                                              | Purpose                              |
+| --------------------------------- | ---------------------------------------------------- | ------------------------------------ |
+| `ENGINE_URL`                      | `http://localhost:8080`                              | Engine base URL (the proxy target)   |
+| `ENGINE_USER` / `ENGINE_PASSWORD` | `demo` / `demo`                                      | REST Basic auth                      |
+| `VITE_COCKPIT_URL`                | `http://localhost:8080/operaton/app/cockpit/default` | Target of the "Open in Cockpit" link |
 
 > Operaton throttles logins after a failed attempt. If you mistype the password, even the correct one is rejected for a few seconds.
 
@@ -62,12 +62,12 @@ The Vite dev server proxies `/engine-rest` to `ENGINE_URL` and adds the Basic au
 
 The outcome classes are defined in `src/config/outcomes.ts`:
 
-| Outcome | Rule |
-|---|---|
-| `SUCCESS` | Completed at one of the process's success end events |
-| `BUSINESS_ERROR` | Completed at one of its error end events (e.g. *Loan rejected*) |
+| Outcome             | Rule                                                             |
+| ------------------- | ---------------------------------------------------------------- |
+| `SUCCESS`           | Completed at one of the process's success end events             |
+| `BUSINESS_ERROR`    | Completed at one of its error end events (e.g. _Loan rejected_)  |
 | `TECHNICAL_FAILURE` | Internally or externally terminated, or completed with incidents |
-| `RUNNING` / `STUCK` | Not finished. `STUCK` means it has an open incident. |
+| `RUNNING` / `STUCK` | Not finished. `STUCK` means it has an open incident.             |
 
 List your process keys and their end event ids there, and give each process a colour in `src/config/processes.ts`. The REST history does not return the end event of an instance, so the app finds it with `executedActivityIdIn` queries. Without this configuration, every completed instance counts as a success.
 
@@ -93,15 +93,15 @@ e2e/            Playwright specs
 
 ## Scripts and tests
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Dev server with the engine proxy |
-| `npm run build` / `npm run preview` | Production build and local preview |
-| `npm run lint` | Type check and ESLint |
-| `npm test` | **Unit tests** (Vitest + Testing Library + MSW, served from recorded fixtures). No engine needed. |
-| `npx vitest run --project integration` | **Integration tests**: real HTTP calls to the engine at `ENGINE_URL`, each compared with direct REST queries |
-| `npm run e2e` | **Playwright** end-to-end, accessibility (axe) and performance tests. Starts the dev server itself and needs a running engine. |
-| `npm run record-fixtures` | Re-record the unit-test fixtures from a live engine |
+| Command                                | What it does                                                                                                                   |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run dev`                          | Dev server with the engine proxy                                                                                               |
+| `npm run build` / `npm run preview`    | Production build and local preview                                                                                             |
+| `npm run lint`                         | Type check and ESLint                                                                                                          |
+| `npm test`                             | **Unit tests** (Vitest + Testing Library + MSW, served from recorded fixtures). No engine needed.                              |
+| `npx vitest run --project integration` | **Integration tests**: real HTTP calls to the engine at `ENGINE_URL`, each compared with direct REST queries                   |
+| `npm run e2e`                          | **Playwright** end-to-end, accessibility (axe) and performance tests. Starts the dev server itself and needs a running engine. |
+| `npm run record-fixtures`              | Re-record the unit-test fixtures from a live engine                                                                            |
 
 The integration and end-to-end suites expect an engine seeded with the three sample processes `order-fulfillment`, `loan-approval` and `invoice-approval`. `npm run test:it` assumes a sibling `../scripts/it-engine-up.sh` from the original project layout. Outside it, use the `npx vitest` command above.
 
