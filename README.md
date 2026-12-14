@@ -107,4 +107,4 @@ The integration and end-to-end suites expect an engine seeded with the three sam
 
 ## License
 
-No license has been chosen yet.
+[MIT](LICENSE) © 2026 Shahar Bar-Moshe
