@@ -1,0 +1,50 @@
+[
+  {
+    "id": "invoice-approval:1:3c3a35f9-f753-11f1-b3a0-2a5e67559f69",
+    "key": "invoice-approval",
+    "category": "http://codevalue.com/processinsights",
+    "description": null,
+    "name": "Invoice approval",
+    "version": 1,
+    "resource": "/workspace/operaton-app/target/classes/bpmn/invoice-approval.bpmn",
+    "deploymentId": "3c20e191-f753-11f1-b3a0-2a5e67559f69",
+    "diagram": null,
+    "suspended": false,
+    "tenantId": null,
+    "versionTag": null,
+    "historyTimeToLive": 180,
+    "startableInTasklist": true
+  },
+  {
+    "id": "loan-approval:1:3c3999b5-f753-11f1-b3a0-2a5e67559f69",
+    "key": "loan-approval",
+    "category": "http://codevalue.com/processinsights",
+    "description": null,
+    "name": "Loan approval",
+    "version": 1,
+    "resource": "/workspace/operaton-app/target/classes/bpmn/loan-approval.bpmn",
+    "deploymentId": "3c20e191-f753-11f1-b3a0-2a5e67559f69",
+    "diagram": null,
+    "suspended": false,
+    "tenantId": null,
+    "versionTag": null,
+    "historyTimeToLive": 180,
+    "startableInTasklist": true
+  },
+  {
+    "id": "order-fulfillment:1:3c3a0ee7-f753-11f1-b3a0-2a5e67559f69",
+    "key": "order-fulfillment",
+    "category": "http://codevalue.com/processinsights",
+    "description": null,
+    "name": "Order fulfillment",
+    "version": 1,
+    "resource": "/workspace/operaton-app/target/classes/bpmn/order-fulfillment.bpmn",
+    "deploymentId": "3c20e191-f753-11f1-b3a0-2a5e67559f69",
+    "diagram": null,
+    "suspended": false,
+    "tenantId": null,
+    "versionTag": null,
+    "historyTimeToLive": 180,
+    "startableInTasklist": true
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "7101ddfa-f753-11f1-b3a0-2a5e67559f69",
+    "processDefinitionKey": "order-fulfillment",
+    "processDefinitionId": "order-fulfillment:1:3c3a0ee7-f753-11f1-b3a0-2a5e67559f69",
+    "processInstanceId": "70ffe214-f753-11f1-b3a0-2a5e67559f69",
+    "executionId": "70ffe214-f753-11f1-b3a0-2a5e67559f69",
+    "rootProcessInstanceId": "70ffe214-f753-11f1-b3a0-2a5e67559f69",
+    "createTime": "2026-12-13T17:31:36.147+0200",
+    "endTime": null,
+    "removalTime": null,
+    "incidentType": "failedJob",
+    "activityId": "Task_ChargePayment",
+    "failedActivityId": "Task_ChargePayment",
+    "causeIncidentId": "7101ddfa-f753-11f1-b3a0-2a5e67559f69",
+    "rootCauseIncidentId": "7101ddfa-f753-11f1-b3a0-2a5e67559f69",
+    "configuration": "7100092e-f753-11f1-b3a0-2a5e67559f69",
+    "historyConfiguration": "7101ddf9-f753-11f1-b3a0-2a5e67559f69",
+    "incidentMessage": "Payment gateway timeout",
+    "tenantId": null,
+    "jobDefinitionId": "3c3a0ee8-f753-11f1-b3a0-2a5e67559f69",
+    "open": true,
+    "deleted": false,
+    "resolved": false,
+    "annotation": null
+  }
+]

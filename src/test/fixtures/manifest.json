@@ -1,0 +1,606 @@
+{
+  "recordedAt": "2026-12-14T00:28:06.297Z",
+  "engine": "http://localhost:8080/engine-rest",
+  "timezoneOffsetMinutes": 120,
+  "entries": [
+    {
+      "file": "version/default.json",
+      "method": "GET",
+      "path": "/version",
+      "query": {},
+      "auth": true,
+      "status": 200,
+      "schema": "versionSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "errors/unauthorized.json",
+      "method": "GET",
+      "path": "/version",
+      "query": {},
+      "auth": false,
+      "status": 401,
+      "schema": null,
+      "schemaOk": null
+    },
+    {
+      "file": "errors/bad-date.json",
+      "method": "GET",
+      "path": "/history/process-instance/count",
+      "query": {
+        "startedAfter": "2026-11-14T00:00:00Z"
+      },
+      "auth": true,
+      "status": 400,
+      "schema": null,
+      "schemaOk": null
+    },
+    {
+      "file": "errors/missing-sort-order.json",
+      "method": "GET",
+      "path": "/history/process-instance",
+      "query": {
+        "sortBy": "startTime",
+        "maxResults": "1"
+      },
+      "auth": true,
+      "status": 400,
+      "schema": null,
+      "schemaOk": null
+    },
+    {
+      "file": "process-definition/latest.json",
+      "method": "GET",
+      "path": "/process-definition",
+      "query": {
+        "latestVersion": "true"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "processDefinitionListSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "process-definition/all-versions.json",
+      "method": "GET",
+      "path": "/process-definition",
+      "query": {
+        "sortBy": "version",
+        "sortOrder": "desc",
+        "maxResults": "1000"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "processDefinitionListSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "process-definition-xml/invoice-approval.json",
+      "method": "GET",
+      "path": "/process-definition/invoice-approval%3A1%3A3c3a35f9-f753-11f1-b3a0-2a5e67559f69/xml",
+      "query": {},
+      "auth": true,
+      "status": 200,
+      "schema": "processDefinitionXmlSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "process-definition-xml/loan-approval.json",
+      "method": "GET",
+      "path": "/process-definition/loan-approval%3A1%3A3c3999b5-f753-11f1-b3a0-2a5e67559f69/xml",
+      "query": {},
+      "auth": true,
+      "status": 200,
+      "schema": "processDefinitionXmlSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "process-definition-xml/order-fulfillment.json",
+      "method": "GET",
+      "path": "/process-definition/order-fulfillment%3A1%3A3c3a0ee7-f753-11f1-b3a0-2a5e67559f69/xml",
+      "query": {},
+      "auth": true,
+      "status": 200,
+      "schema": "processDefinitionXmlSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-count/all.json",
+      "method": "GET",
+      "path": "/history/process-instance/count",
+      "query": {},
+      "auth": true,
+      "status": 200,
+      "schema": "countSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-count/started-30d.json",
+      "method": "GET",
+      "path": "/history/process-instance/count",
+      "query": {
+        "startedAfter": "2026-11-15T00:00:00.000+0200",
+        "startedBefore": "2026-12-14T23:59:59.999+0200"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "countSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-count/order-fulfillment-finished-30d.json",
+      "method": "GET",
+      "path": "/history/process-instance/count",
+      "query": {
+        "processDefinitionKey": "order-fulfillment",
+        "finishedAfter": "2026-11-15T00:00:00.000+0200",
+        "finishedBefore": "2026-12-14T23:59:59.999+0200",
+        "finished": "true"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "countSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-count/order-fulfillment-completed-30d.json",
+      "method": "GET",
+      "path": "/history/process-instance/count",
+      "query": {
+        "processDefinitionKey": "order-fulfillment",
+        "finishedAfter": "2026-11-15T00:00:00.000+0200",
+        "finishedBefore": "2026-12-14T23:59:59.999+0200",
+        "completed": "true"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "countSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-count/order-fulfillment-completed-with-incidents-30d.json",
+      "method": "GET",
+      "path": "/history/process-instance/count",
+      "query": {
+        "processDefinitionKey": "order-fulfillment",
+        "finishedAfter": "2026-11-15T00:00:00.000+0200",
+        "finishedBefore": "2026-12-14T23:59:59.999+0200",
+        "completed": "true",
+        "withIncidents": "true"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "countSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-count/loan-approval-finished-30d.json",
+      "method": "GET",
+      "path": "/history/process-instance/count",
+      "query": {
+        "processDefinitionKey": "loan-approval",
+        "finishedAfter": "2026-11-15T00:00:00.000+0200",
+        "finishedBefore": "2026-12-14T23:59:59.999+0200",
+        "finished": "true"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "countSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-count/loan-approval-completed-30d.json",
+      "method": "GET",
+      "path": "/history/process-instance/count",
+      "query": {
+        "processDefinitionKey": "loan-approval",
+        "finishedAfter": "2026-11-15T00:00:00.000+0200",
+        "finishedBefore": "2026-12-14T23:59:59.999+0200",
+        "completed": "true"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "countSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-count/loan-approval-completed-with-incidents-30d.json",
+      "method": "GET",
+      "path": "/history/process-instance/count",
+      "query": {
+        "processDefinitionKey": "loan-approval",
+        "finishedAfter": "2026-11-15T00:00:00.000+0200",
+        "finishedBefore": "2026-12-14T23:59:59.999+0200",
+        "completed": "true",
+        "withIncidents": "true"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "countSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-count/invoice-approval-finished-30d.json",
+      "method": "GET",
+      "path": "/history/process-instance/count",
+      "query": {
+        "processDefinitionKey": "invoice-approval",
+        "finishedAfter": "2026-11-15T00:00:00.000+0200",
+        "finishedBefore": "2026-12-14T23:59:59.999+0200",
+        "finished": "true"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "countSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-count/invoice-approval-completed-30d.json",
+      "method": "GET",
+      "path": "/history/process-instance/count",
+      "query": {
+        "processDefinitionKey": "invoice-approval",
+        "finishedAfter": "2026-11-15T00:00:00.000+0200",
+        "finishedBefore": "2026-12-14T23:59:59.999+0200",
+        "completed": "true"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "countSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-count/invoice-approval-completed-with-incidents-30d.json",
+      "method": "GET",
+      "path": "/history/process-instance/count",
+      "query": {
+        "processDefinitionKey": "invoice-approval",
+        "finishedAfter": "2026-11-15T00:00:00.000+0200",
+        "finishedBefore": "2026-12-14T23:59:59.999+0200",
+        "completed": "true",
+        "withIncidents": "true"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "countSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-count/loan-rejected-30d.json",
+      "method": "GET",
+      "path": "/history/process-instance/count",
+      "query": {
+        "processDefinitionKey": "loan-approval",
+        "finishedAfter": "2026-11-15T00:00:00.000+0200",
+        "finishedBefore": "2026-12-14T23:59:59.999+0200",
+        "completed": "true",
+        "executedActivityIdIn": "EndEvent_Rejected"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "countSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-count/stuck.json",
+      "method": "GET",
+      "path": "/history/process-instance/count",
+      "query": {
+        "unfinished": "true",
+        "incidentStatus": "open"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "countSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-incident-count/open.json",
+      "method": "GET",
+      "path": "/history/incident/count",
+      "query": {
+        "open": "true"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "countSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance/loan-finished-page.json",
+      "method": "GET",
+      "path": "/history/process-instance",
+      "query": {
+        "processDefinitionKey": "loan-approval",
+        "finishedAfter": "2026-11-15T00:00:00.000+0200",
+        "finishedBefore": "2026-12-14T23:59:59.999+0200",
+        "finished": "true",
+        "sortBy": "endTime",
+        "sortOrder": "desc",
+        "firstResult": "0",
+        "maxResults": "10"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "historicProcessInstanceListSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance/stuck.json",
+      "method": "GET",
+      "path": "/history/process-instance",
+      "query": {
+        "unfinished": "true",
+        "incidentStatus": "open",
+        "sortBy": "startTime",
+        "sortOrder": "desc",
+        "maxResults": "25"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "historicProcessInstanceListSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance/running-page.json",
+      "method": "GET",
+      "path": "/history/process-instance",
+      "query": {
+        "unfinished": "true",
+        "sortBy": "startTime",
+        "sortOrder": "desc",
+        "maxResults": "10"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "historicProcessInstanceListSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance/terminated.json",
+      "method": "GET",
+      "path": "/history/process-instance",
+      "query": {
+        "externallyTerminated": "true",
+        "sortBy": "endTime",
+        "sortOrder": "desc",
+        "maxResults": "5"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "historicProcessInstanceListSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance/post-not-in.json",
+      "method": "POST",
+      "path": "/history/process-instance",
+      "query": {
+        "firstResult": "0",
+        "maxResults": "5"
+      },
+      "body": {
+        "processDefinitionKey": "order-fulfillment",
+        "finishedAfter": "2026-11-15T00:00:00.000+0200",
+        "finishedBefore": "2026-12-14T23:59:59.999+0200",
+        "completed": true,
+        "processInstanceIdNotIn": [
+          "70ffe214-f753-11f1-b3a0-2a5e67559f69",
+          "70cf5ca6-f753-11f1-b3a0-2a5e67559f69",
+          "6fa5f774-f753-11f1-b3a0-2a5e67559f69",
+          "6fa275d8-f753-11f1-b3a0-2a5e67559f69",
+          "6f671a54-f753-11f1-b3a0-2a5e67559f69",
+          "6e056758-f753-11f1-b3a0-2a5e67559f69",
+          "6b444b7e-f753-11f1-b3a0-2a5e67559f69",
+          "69b87bb6-f753-11f1-b3a0-2a5e67559f69",
+          "68944654-f753-11f1-b3a0-2a5e67559f69"
+        ],
+        "sorting": [
+          {
+            "sortBy": "duration",
+            "sortOrder": "desc"
+          }
+        ]
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "historicProcessInstanceListSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance/by-id.json",
+      "method": "GET",
+      "path": "/history/process-instance/70b91599-f753-11f1-b3a0-2a5e67559f69",
+      "query": {},
+      "auth": true,
+      "status": 200,
+      "schema": "historicProcessInstanceSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance/page-error-ends.json",
+      "method": "GET",
+      "path": "/history/process-instance",
+      "query": {
+        "processInstanceIds": "70b91599-f753-11f1-b3a0-2a5e67559f69,70e52eae-f753-11f1-b3a0-2a5e67559f69,70cb64d9-f753-11f1-b3a0-2a5e67559f69,70d94734-f753-11f1-b3a0-2a5e67559f69,70a91059-f753-11f1-b3a0-2a5e67559f69,709dc542-f753-11f1-b3a0-2a5e67559f69,70270f20-f753-11f1-b3a0-2a5e67559f69,70d688ef-f753-11f1-b3a0-2a5e67559f69,70d1a6b8-f753-11f1-b3a0-2a5e67559f69,70d0e35d-f753-11f1-b3a0-2a5e67559f69",
+        "completed": "true",
+        "executedActivityIdIn": "EndEvent_Rejected",
+        "maxResults": "10"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "historicProcessInstanceListSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-activity-instance/stuck-instance.json",
+      "method": "GET",
+      "path": "/history/activity-instance",
+      "query": {
+        "processInstanceId": "70ffe214-f753-11f1-b3a0-2a5e67559f69",
+        "sortBy": "startTime",
+        "sortOrder": "asc"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "historicActivityInstanceListSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-incident/stuck-instance.json",
+      "method": "GET",
+      "path": "/history/incident",
+      "query": {
+        "processInstanceId": "70ffe214-f753-11f1-b3a0-2a5e67559f69"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "historicIncidentListSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-variable-instance/stuck-instance.json",
+      "method": "GET",
+      "path": "/history/variable-instance",
+      "query": {
+        "processInstanceId": "70ffe214-f753-11f1-b3a0-2a5e67559f69",
+        "deserializeValues": "false"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "historicVariableInstanceListSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-activity-instance/finished-instance.json",
+      "method": "GET",
+      "path": "/history/activity-instance",
+      "query": {
+        "processInstanceId": "70b91599-f753-11f1-b3a0-2a5e67559f69",
+        "sortBy": "startTime",
+        "sortOrder": "asc"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "historicActivityInstanceListSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-variable-instance/finished-instance.json",
+      "method": "GET",
+      "path": "/history/variable-instance",
+      "query": {
+        "processInstanceId": "70b91599-f753-11f1-b3a0-2a5e67559f69",
+        "deserializeValues": "false"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "historicVariableInstanceListSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-activity-instance/loan-definition-page.json",
+      "method": "GET",
+      "path": "/history/activity-instance",
+      "query": {
+        "processDefinitionId": "loan-approval:1:3c3999b5-f753-11f1-b3a0-2a5e67559f69",
+        "finished": "true",
+        "finishedAfter": "2026-11-15T00:00:00.000+0200",
+        "finishedBefore": "2026-12-14T23:59:59.999+0200",
+        "sortBy": "activityInstanceId",
+        "sortOrder": "asc",
+        "firstResult": "0",
+        "maxResults": "50"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "historicActivityInstanceListSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-activity-instance-count/loan-definition-30d.json",
+      "method": "GET",
+      "path": "/history/activity-instance/count",
+      "query": {
+        "processDefinitionId": "loan-approval:1:3c3999b5-f753-11f1-b3a0-2a5e67559f69",
+        "finished": "true",
+        "finishedAfter": "2026-11-15T00:00:00.000+0200",
+        "finishedBefore": "2026-12-14T23:59:59.999+0200"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "countSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-incident/open.json",
+      "method": "GET",
+      "path": "/history/incident",
+      "query": {
+        "open": "true",
+        "sortBy": "createTime",
+        "sortOrder": "desc",
+        "maxResults": "25"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "historicIncidentListSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-report/duration-month.json",
+      "method": "GET",
+      "path": "/history/process-instance/report",
+      "query": {
+        "reportType": "duration",
+        "periodUnit": "month"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "durationReportSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-report/duration-month-loan.json",
+      "method": "GET",
+      "path": "/history/process-instance/report",
+      "query": {
+        "reportType": "duration",
+        "periodUnit": "month",
+        "processDefinitionKeyIn": "loan-approval",
+        "startedAfter": "2026-11-15T00:00:00.000+0200",
+        "startedBefore": "2026-12-14T23:59:59.999+0200"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "durationReportSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "history-process-instance-report/duration-quarter.json",
+      "method": "GET",
+      "path": "/history/process-instance/report",
+      "query": {
+        "reportType": "duration",
+        "periodUnit": "quarter"
+      },
+      "auth": true,
+      "status": 200,
+      "schema": "durationReportSchema",
+      "schemaOk": true
+    },
+    {
+      "file": "errors/report-week.json",
+      "method": "GET",
+      "path": "/history/process-instance/report",
+      "query": {
+        "reportType": "duration",
+        "periodUnit": "week"
+      },
+      "auth": true,
+      "status": 400,
+      "schema": null,
+      "schemaOk": null
+    }
+  ]
+}

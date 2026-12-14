@@ -1,0 +1,16 @@
+[
+  {
+    "period": 3,
+    "periodUnit": "QUARTER",
+    "minimum": 0,
+    "maximum": 247917147,
+    "average": 48375705
+  },
+  {
+    "period": 4,
+    "periodUnit": "QUARTER",
+    "minimum": 0,
+    "maximum": 855633320,
+    "average": 54682400
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "period": 11,
+    "periodUnit": "MONTH",
+    "minimum": 0,
+    "maximum": 273702270,
+    "average": 34387673
+  },
+  {
+    "period": 12,
+    "periodUnit": "MONTH",
+    "minimum": 0,
+    "maximum": 204742776,
+    "average": 35710999
+  }
+]

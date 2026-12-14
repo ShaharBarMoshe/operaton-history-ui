@@ -1,0 +1,5 @@
+{
+  "type": "InvalidRequestException",
+  "message": "Cannot set query parameter 'periodUnit' to value 'week': Cannot convert value week to java enum type org.operaton.bpm.engine.query.PeriodUnit",
+  "code": null
+}

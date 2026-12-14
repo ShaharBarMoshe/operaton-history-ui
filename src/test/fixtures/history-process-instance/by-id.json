@@ -1,0 +1,22 @@
+{
+  "id": "70b91599-f753-11f1-b3a0-2a5e67559f69",
+  "businessKey": "LOAN-001639",
+  "processDefinitionId": "loan-approval:1:3c3999b5-f753-11f1-b3a0-2a5e67559f69",
+  "processDefinitionKey": "loan-approval",
+  "processDefinitionName": "Loan approval",
+  "processDefinitionVersion": 1,
+  "startTime": "2026-12-12T13:54:43.000+0200",
+  "endTime": "2026-12-13T18:59:39.006+0200",
+  "removalTime": "2027-06-11T18:59:39.006+0300",
+  "durationInMillis": 104696006,
+  "startUserId": null,
+  "startActivityId": "StartEvent_ApplicationReceived",
+  "deleteReason": null,
+  "rootProcessInstanceId": "70b91599-f753-11f1-b3a0-2a5e67559f69",
+  "superProcessInstanceId": null,
+  "superCaseInstanceId": null,
+  "caseInstanceId": null,
+  "tenantId": null,
+  "state": "COMPLETED",
+  "restartedProcessInstanceId": null
+}
